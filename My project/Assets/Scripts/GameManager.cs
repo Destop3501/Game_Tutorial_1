@@ -2,8 +2,21 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager Instance { get; private set; }
+
     private int score = 0;
+    public float time;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private void Awake()
+    {
+        Instance = this;
+    }
+
+    private void Update()
+    {
+        time += Time.deltaTime;
+    }
+
     private void Start()
     {
         Lander.Instance.OnCoinPickup += Lander_OnCoinPickup;
@@ -24,5 +37,15 @@ public class GameManager : MonoBehaviour
     {
         score += addScoreAmount;
         Debug.Log("Score: " + score);
+    }
+
+    public int GetScore()
+    {
+        return score;
+    }
+
+    public float GetTime()
+    {
+        return time;
     }
 }

@@ -22,14 +22,18 @@ public class Lander : MonoBehaviour
     protected float rotation = 100;
     private LandingPad landPad;
 
-    [SerializeField] private float fuelAmount = 10f;
-    [SerializeField] private float fuelConsumtionRate = 1f;
-    [SerializeField] private float fuelTankVolume = 5f;
+    private float fuelAmount;
+    private float fuelAmountMax = 10f;
+
+    private float fuelConsumtionRate = 1f;
+    private float fuelTankVolume = 10f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
         Instance = this;
         landerRigidbody2D = GetComponent<Rigidbody2D>();
+
+        fuelAmount = fuelAmountMax;
     }
 
     // Update is called once per frame
@@ -112,6 +116,10 @@ public class Lander : MonoBehaviour
         if(collision2D.gameObject.TryGetComponent(out FuelPicker fuelPicker))
         {
             fuelAmount += fuelTankVolume;
+            if (fuelAmount > fuelAmountMax)
+            {
+                fuelAmount = fuelAmountMax;
+            }
             fuelPicker.DestroySelf();
         }
         if(collision2D.gameObject.TryGetComponent(out CoinPicker coinPicker))
@@ -124,5 +132,25 @@ public class Lander : MonoBehaviour
     private void ConsumtionFuel(float fuelConsumtion)
     {
         fuelAmount -= fuelConsumtion * Time.deltaTime;
+    }
+
+    public float GetSpeedX()
+    {
+        return landerRigidbody2D.linearVelocityX;
+    }
+
+    public float GetSpeedY()
+    {
+        return landerRigidbody2D.linearVelocityY;
+    }
+
+    //public float GetFuelAmount()
+    //{
+    //    return fuelAmount;
+    //}
+
+    public float GetFuelAmountNomalized()
+    {
+        return fuelAmount / fuelAmountMax;
     }
 }
