@@ -20,7 +20,7 @@ public class VisualScript : MonoBehaviour
 
     private void Lander_OnBeforeForce(object sender, System.EventArgs e)
     {
-        ThrustParticleControl();
+        ThrustParticleControl(leftThrust: false, middleThrust: false, rightThrust: false);
     }
 
     private void Lander_OnRightForce(object sender, System.EventArgs e)

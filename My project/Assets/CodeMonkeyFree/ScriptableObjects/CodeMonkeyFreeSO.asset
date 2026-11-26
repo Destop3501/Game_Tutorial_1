@@ -14,42 +14,50 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentVersion: 1.00
   subtype: lunarLanderFree
-  lastShownTimestamp: 1793427240
+  lastShownTimestamp: 1795689244
   lastUpdateResponse:
     version: 1.00
     versionUrl: https://unitycodemonkey.com
-  checkedLastUpdateTimestamp: 1793427240
+  checkedLastUpdateTimestamp: 1795689244
   lastQOTDResponse:
-    questionId: 357
-    questionText: 'If I do:
+    questionId: 365
+    questionText: 'What is the possible error in this code:
 
-      <p>Instantiate(myPrefab, Input.mousePosition, Quaternion.identity);</p>
+      <p>tickTimer += Time.deltaTime;</p>
 
-      <p>Will myPrefab be spawned under the mouse?</p>'
-    answerA: Yes
-    answerB: No
-    answerC: 
+      <p>if (tickTimer &gt;= TICK_TIMER_MAX) {</p>
+
+      <p>&nbsp; &nbsp; tickTimer -= TICK_TIMER_MAX;</p>
+
+      <p>&nbsp; &nbsp; tick++;</p>
+
+      <p>&nbsp; &nbsp; OnTickEvent(this, EventArgs.Empty);</p>
+
+      <p>}</p>'
+    answerA: None
+    answerB: NullReferenceException
+    answerC: 2 ticks at once
     answerD: 
     answerE: 
-  lastQotdTimestamp: 1793427240
+  lastQotdTimestamp: 1795689244
   lastDynamicHeaderResponse:
     topImageUrl: https://codemonkeyexternal.blob.core.windows.net/external/Misc/codeMonkeyEndOfSummerBundleOct26.png
     topText: Back for a limited time until the END OF SUMMER, 80% OFF all my Courses and Games!
     topLink: summerbundle
     bottomText: FREE Game Dev Insights every week straight to your inbox!
     bottomLink: gamedevreport
-  lastDynamicHeaderTimestamp: 1793427240
+  lastDynamicHeaderTimestamp: 1795689244
   websiteLatestMessage:
     text: <a href="https://cmonkey.co/freecourses">Check out all my FREE courses! Click here!</a>
-  websiteLatestMessageTimestamp: 1793427240
+  websiteLatestMessageTimestamp: 1795689244
   websiteLatestVideos:
     videos:
-    - youTubeId: qWLxYU-jfbc
-      title: "Your Game Works\u2026 Until Someone Else Plays It!"
-    - youTubeId: IOpC_qtcV_Q
-      title: A new C# version is NOT a new programming language!
-    - youTubeId: H05_7PBPbzQ
-      title: TOP 10 NEW Games, Made with Unity! (SEPTEMBER 2026)
-    - youTubeId: zqxQ7PAeNN4
-      title: Unity is FINALLY moving to ONE Render Pipeline!
-  websiteLatestVideosTimestamp: 1793427240
+    - youTubeId: 9ssyQx2jz5M
+      title: Steam Marketing EXPERT on how to find SUCCESS in 2027!
+    - youTubeId: uxMTXmWcF48
+      title: Why AI Skills are a GAME CHANGER for your Assets!
+    - youTubeId: XX99tMlUcZw
+      title: My thoughts on AI Game Dev and the future of this channel.
+    - youTubeId: Um0NY3AYAcY
+      title: TOP 10 FREE NEW Assets NOVEMBER 2026!
+  websiteLatestVideosTimestamp: 1795689244

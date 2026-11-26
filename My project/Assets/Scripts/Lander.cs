@@ -13,6 +13,9 @@ public class Lander : MonoBehaviour
     protected float upwordforce = 1000f;
     protected float rotation = 100;
     private LandingPad landPad;
+    [SerializeField] private float fuelAmount = 10f;
+    [SerializeField] private float fuelConsumtionRate = 1f;
+    [SerializeField] private float fuelTankVolume = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -23,6 +26,23 @@ public class Lander : MonoBehaviour
     private void FixedUpdate()
     {
         OnBeforeForce?.Invoke(this, EventArgs.Empty);
+
+        Debug.Log("Fuel Amount: " + fuelAmount);
+        if (fuelAmount <= 0f)
+        {
+            return;
+        }
+
+        if (Keyboard.current.upArrowKey.isPressed || 
+            Keyboard.current.wKey.isPressed || 
+            Keyboard.current.leftArrowKey.isPressed || 
+            Keyboard.current.aKey.isPressed || 
+            Keyboard.current.rightArrowKey.isPressed || 
+            Keyboard.current.dKey.isPressed)
+        {
+            ConsumtionFuel(fuelConsumtionRate);
+        }
+
         if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed){
             landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
             OnUpForce?.Invoke(this, EventArgs.Empty);
@@ -73,5 +93,19 @@ public class Lander : MonoBehaviour
 
         int score = Mathf.RoundToInt((LandingAnglescore + LandingSpeedScore) * landPad.getScoreMutifier());
         Debug.Log("You Landed Successfully with a score of: " + score);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision2D)
+    {
+        if(collision2D.gameObject.TryGetComponent(out FuelPicker fuelPicker))
+        {
+            fuelAmount += fuelTankVolume;
+            fuelPicker.DestroySelf();
+        }
+    }
+
+    private void ConsumtionFuel(float fuelConsumtion)
+    {
+        fuelAmount -= fuelConsumtion * Time.deltaTime;
     }
 }
