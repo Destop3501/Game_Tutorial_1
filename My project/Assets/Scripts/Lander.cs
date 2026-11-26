@@ -4,21 +4,31 @@ using UnityEngine.InputSystem;
 
 public class Lander : MonoBehaviour
 {
+    public static Lander Instance { get; private set; }
+
     public event EventHandler OnUpForce;
     public event EventHandler OnLeftForce;
     public event EventHandler OnRightForce;
     public event EventHandler OnBeforeForce;
+    public event EventHandler OnCoinPickup;
+    public event EventHandler<OnLandedEventArgs> OnLanded;
+    public class OnLandedEventArgs : EventArgs
+    {
+        public int score;
+    }
 
     private Rigidbody2D landerRigidbody2D;
     protected float upwordforce = 1000f;
     protected float rotation = 100;
     private LandingPad landPad;
+
     [SerializeField] private float fuelAmount = 10f;
     [SerializeField] private float fuelConsumtionRate = 1f;
     [SerializeField] private float fuelTankVolume = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        Instance = this;
         landerRigidbody2D = GetComponent<Rigidbody2D>();
     }
 
@@ -27,7 +37,6 @@ public class Lander : MonoBehaviour
     {
         OnBeforeForce?.Invoke(this, EventArgs.Empty);
 
-        Debug.Log("Fuel Amount: " + fuelAmount);
         if (fuelAmount <= 0f)
         {
             return;
@@ -93,6 +102,9 @@ public class Lander : MonoBehaviour
 
         int score = Mathf.RoundToInt((LandingAnglescore + LandingSpeedScore) * landPad.getScoreMutifier());
         Debug.Log("You Landed Successfully with a score of: " + score);
+        OnLanded?.Invoke(this, new OnLandedEventArgs { 
+            score = score 
+        });
     }
 
     private void OnTriggerEnter2D(Collider2D collision2D)
@@ -101,6 +113,11 @@ public class Lander : MonoBehaviour
         {
             fuelAmount += fuelTankVolume;
             fuelPicker.DestroySelf();
+        }
+        if(collision2D.gameObject.TryGetComponent(out CoinPicker coinPicker))
+        {
+            OnCoinPickup?.Invoke(this, EventArgs.Empty);
+            coinPicker.DestroySelf();
         }
     }
 
