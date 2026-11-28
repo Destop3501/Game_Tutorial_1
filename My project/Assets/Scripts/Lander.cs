@@ -14,7 +14,19 @@ public class Lander : MonoBehaviour
     public event EventHandler<OnLandedEventArgs> OnLanded;
     public class OnLandedEventArgs : EventArgs
     {
+        public LanderStatus landedStatus;
         public int score;
+        public float landingAngle;
+        public float landingSpeed;
+        public float landingPadMutifier;
+    }
+
+    public enum LanderStatus
+    {
+        Success,
+        WrongPlace,
+        ToSteepAngle,
+        ToFast
     }
 
     private Rigidbody2D landerRigidbody2D;
@@ -78,6 +90,14 @@ public class Lander : MonoBehaviour
         if (collision2D.gameObject.tag != "LandingPad")
         {
             Debug.Log("Crashed");
+            OnLanded?.Invoke(this, new OnLandedEventArgs
+            {
+                landedStatus = LanderStatus.WrongPlace,
+                landingAngle = 0f,
+                landingSpeed = 0f,
+                landingPadMutifier = 0,
+                score = 0
+            });
             return;
         }
         float softHandling = 4f;
@@ -85,6 +105,14 @@ public class Lander : MonoBehaviour
         if (relativeVelocity > softHandling)
         {
             Debug.Log("You Crashed");
+            OnLanded?.Invoke(this, new OnLandedEventArgs
+            {
+                landedStatus = LanderStatus.ToFast,
+                landingAngle = 0f,
+                landingSpeed = relativeVelocity,
+                landingPadMutifier = 0,
+                score = 0
+            });
             return;
         }
 
@@ -92,8 +120,17 @@ public class Lander : MonoBehaviour
         float minDotVector = 0.95f;
         if (dotVecter2D < minDotVector)
         {
+
             Debug.Log("You Crashed");
             Debug.Log(dotVecter2D);
+            OnLanded?.Invoke(this, new OnLandedEventArgs
+            {
+                landedStatus = LanderStatus.ToSteepAngle,
+                landingAngle = dotVecter2D,
+                landingSpeed = 0f,
+                landingPadMutifier = 0,
+                score = 0
+            });
             return;
         }
 
@@ -106,7 +143,11 @@ public class Lander : MonoBehaviour
 
         int score = Mathf.RoundToInt((LandingAnglescore + LandingSpeedScore) * landPad.getScoreMutifier());
         Debug.Log("You Landed Successfully with a score of: " + score);
-        OnLanded?.Invoke(this, new OnLandedEventArgs { 
+        OnLanded?.Invoke(this, new OnLandedEventArgs {
+            landedStatus = LanderStatus.Success,
+            landingAngle = dotVecter2D,
+            landingSpeed = relativeVelocity,
+            landingPadMutifier = landPad.getScoreMutifier(),
             score = score 
         });
     }
