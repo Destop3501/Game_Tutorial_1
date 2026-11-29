@@ -4,6 +4,8 @@ using UnityEngine.InputSystem;
 
 public class Lander : MonoBehaviour
 {
+    private const float GRAVITY_NORMAL = 0.7f;
+
     public static Lander Instance { get; private set; }
 
     public event EventHandler OnUpForce;
@@ -29,6 +31,14 @@ public class Lander : MonoBehaviour
         ToFast
     }
 
+    public enum State
+    {
+        WaitingToStart,
+        Playing,
+    }
+
+    private State state;
+
     private Rigidbody2D landerRigidbody2D;
     protected float upwordforce = 1000f;
     protected float rotation = 100;
@@ -44,6 +54,9 @@ public class Lander : MonoBehaviour
     {
         Instance = this;
         landerRigidbody2D = GetComponent<Rigidbody2D>();
+        landerRigidbody2D.gravityScale = 0f;
+
+        state = State.WaitingToStart;
 
         fuelAmount = fuelAmountMax;
     }
@@ -53,37 +66,62 @@ public class Lander : MonoBehaviour
     {
         OnBeforeForce?.Invoke(this, EventArgs.Empty);
 
-        if (fuelAmount <= 0f)
+        switch(state)
         {
-            return;
-        }
+            case State.WaitingToStart:
+                if (Keyboard.current.upArrowKey.isPressed ||
+                    Keyboard.current.wKey.isPressed ||
+                    Keyboard.current.leftArrowKey.isPressed ||
+                    Keyboard.current.aKey.isPressed ||
+                    Keyboard.current.rightArrowKey.isPressed ||
+                    Keyboard.current.dKey.isPressed)
+                {
+                    ConsumtionFuel(fuelConsumtionRate);
+                    landerRigidbody2D.gravityScale = GRAVITY_NORMAL;
 
-        if (Keyboard.current.upArrowKey.isPressed || 
-            Keyboard.current.wKey.isPressed || 
-            Keyboard.current.leftArrowKey.isPressed || 
-            Keyboard.current.aKey.isPressed || 
-            Keyboard.current.rightArrowKey.isPressed || 
-            Keyboard.current.dKey.isPressed)
-        {
-            ConsumtionFuel(fuelConsumtionRate);
-        }
+                    state = State.Playing;
+                }
+                break;
+            case State.Playing:
+                if (fuelAmount <= 0f)
+                {
+                    return;
+                }
 
-        if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed){
-            landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
-            OnUpForce?.Invoke(this, EventArgs.Empty);
-        }
-        if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed){
-            landerRigidbody2D.AddTorque(+rotation * Time.deltaTime);
-            OnLeftForce?.Invoke(this, EventArgs.Empty);
-        }
-        if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed){
-            landerRigidbody2D.AddTorque(-rotation * Time.deltaTime);
-            OnRightForce?.Invoke(this, EventArgs.Empty);
-        }
-        if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed){
-            Debug.Log("down");
+                if (Keyboard.current.upArrowKey.isPressed ||
+                    Keyboard.current.wKey.isPressed ||
+                    Keyboard.current.leftArrowKey.isPressed ||
+                    Keyboard.current.aKey.isPressed ||
+                    Keyboard.current.rightArrowKey.isPressed ||
+                    Keyboard.current.dKey.isPressed)
+                {
+                    ConsumtionFuel(fuelConsumtionRate);
+                }
+
+                    if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
+                {
+                    landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
+                    OnUpForce?.Invoke(this, EventArgs.Empty);
+                }
+                if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
+                {
+                    landerRigidbody2D.AddTorque(+rotation * Time.deltaTime);
+                    OnLeftForce?.Invoke(this, EventArgs.Empty);
+                }
+                if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
+                {
+                    landerRigidbody2D.AddTorque(-rotation * Time.deltaTime);
+                    OnRightForce?.Invoke(this, EventArgs.Empty);
+                }
+                if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed)
+                {
+                    Debug.Log("down");
+                }
+                break;
         }
     }
+
+        
     private void OnCollisionEnter2D(Collision2D collision2D)
     {
         landPad = collision2D.gameObject.GetComponent<LandingPad>();
