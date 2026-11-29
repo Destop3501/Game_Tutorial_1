@@ -13,7 +13,9 @@ public class Lander : MonoBehaviour
     public event EventHandler OnRightForce;
     public event EventHandler OnBeforeForce;
     public event EventHandler OnCoinPickup;
+    public event EventHandler<OnPlayingActiveEventArgs> OnPlayingActive;
     public event EventHandler<OnLandedEventArgs> OnLanded;
+
     public class OnLandedEventArgs : EventArgs
     {
         public LanderStatus landedStatus;
@@ -21,6 +23,10 @@ public class Lander : MonoBehaviour
         public float landingAngle;
         public float landingSpeed;
         public float landingPadMutifier;
+    }
+    public class OnPlayingActiveEventArgs : EventArgs
+    {
+        public State state;
     }
 
     public enum LanderStatus
@@ -35,6 +41,7 @@ public class Lander : MonoBehaviour
     {
         WaitingToStart,
         Playing,
+        GameOver
     }
 
     private State state;
@@ -79,7 +86,7 @@ public class Lander : MonoBehaviour
                     ConsumtionFuel(fuelConsumtionRate);
                     landerRigidbody2D.gravityScale = GRAVITY_NORMAL;
 
-                    state = State.Playing;
+                    SetState(State.Playing);
                 }
                 break;
             case State.Playing:
@@ -118,6 +125,8 @@ public class Lander : MonoBehaviour
                     Debug.Log("down");
                 }
                 break;
+            case State.GameOver:
+                break;
         }
     }
 
@@ -136,6 +145,7 @@ public class Lander : MonoBehaviour
                 landingPadMutifier = 0,
                 score = 0
             });
+            SetState(State.GameOver);
             return;
         }
         float softHandling = 4f;
@@ -151,6 +161,7 @@ public class Lander : MonoBehaviour
                 landingPadMutifier = 0,
                 score = 0
             });
+            SetState(State.GameOver);
             return;
         }
 
@@ -169,6 +180,7 @@ public class Lander : MonoBehaviour
                 landingPadMutifier = 0,
                 score = 0
             });
+            SetState(State.GameOver);
             return;
         }
 
@@ -188,6 +200,7 @@ public class Lander : MonoBehaviour
             landingPadMutifier = landPad.getScoreMutifier(),
             score = score 
         });
+        SetState(State.GameOver);
     }
 
     private void OnTriggerEnter2D(Collider2D collision2D)
@@ -206,6 +219,16 @@ public class Lander : MonoBehaviour
             OnCoinPickup?.Invoke(this, EventArgs.Empty);
             coinPicker.DestroySelf();
         }
+    }
+
+    private void SetState(State newState)
+    {
+        state = newState;
+        OnPlayingActive?.Invoke(this, new OnPlayingActiveEventArgs
+        {
+            state = state
+        });
+
     }
 
     private void ConsumtionFuel(float fuelConsumtion)

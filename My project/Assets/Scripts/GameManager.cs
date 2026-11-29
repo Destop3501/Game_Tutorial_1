@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 
     private int score = 0;
     public float time;
+    private bool isPlaying = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -14,13 +15,25 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        time += Time.deltaTime;
+        if (isPlaying)
+        {
+            time += Time.deltaTime;
+        }
     }
 
     private void Start()
     {
         Lander.Instance.OnCoinPickup += Lander_OnCoinPickup;
         Lander.Instance.OnLanded += Lander_OnLanded;
+        Lander.Instance.OnPlayingActive += Lander_OnPlayingActive;
+    }
+
+    private void Lander_OnPlayingActive(object sender, Lander.OnPlayingActiveEventArgs e)
+    {
+        if (e.state == Lander.State.Playing)
+        {
+            isPlaying = true;
+        }
     }
 
     private void Lander_OnLanded(object sender, Lander.OnLandedEventArgs e)
