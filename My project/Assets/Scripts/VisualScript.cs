@@ -5,6 +5,7 @@ public class VisualScript : MonoBehaviour
     [SerializeField] private ParticleSystem leftThrustPartical;
     [SerializeField] private ParticleSystem MiddleThrustPartical;
     [SerializeField] private ParticleSystem rightThrustPartical;
+    [SerializeField] private GameObject CashParticals;
 
     private Lander lander;
 
@@ -16,6 +17,25 @@ public class VisualScript : MonoBehaviour
         lander.OnLeftForce += Lander_OnLeftForce;
         lander.OnRightForce += Lander_OnRightForce;
         lander.OnBeforeForce += Lander_OnBeforeForce;
+    }
+
+    private void Start()
+    {
+        lander.OnLanded += Lander_OnLanded;
+        ThrustParticleControl();
+    }
+
+    private void Lander_OnLanded(object sender, Lander.OnLandedEventArgs e)
+    {
+        switch (e.landedStatus)
+        {
+            case Lander.LanderStatus.ToSteepAngle:
+            case Lander.LanderStatus.ToFast:
+            case Lander.LanderStatus.WrongPlace:
+                Instantiate(CashParticals, lander.transform.position, Quaternion.identity);
+                gameObject.SetActive(false);
+                break;
+        }
     }
 
     private void Lander_OnBeforeForce(object sender, System.EventArgs e)
@@ -35,10 +55,7 @@ public class VisualScript : MonoBehaviour
     {
         ThrustParticleControl(leftThrust: true, middleThrust: true, rightThrust: true);
     }
-    private void Start()
-    {
-        ThrustParticleControl();
-    }
+
     public void ThrustParticleControl(bool leftThrust = false, bool middleThrust = false, bool rightThrust = false)
     {
         ParticleSystem.EmissionModule leftThrustEmission = leftThrustPartical.emission;

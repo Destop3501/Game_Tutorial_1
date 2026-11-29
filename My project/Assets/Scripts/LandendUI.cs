@@ -1,10 +1,21 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 public class LandendUI : MonoBehaviour
 {
     [SerializeField] public TextMeshProUGUI landingStatusText;
     [SerializeField] public TextMeshProUGUI titleLandedText;
+    [SerializeField] private Button buttonRestart;
+
+    private void Awake()
+    {
+        buttonRestart.onClick.AddListener(() =>
+        {
+            SceneManager.LoadScene(0);
+        });
+    }
 
     private void Start()
     {
