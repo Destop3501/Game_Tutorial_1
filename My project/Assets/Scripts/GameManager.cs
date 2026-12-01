@@ -1,11 +1,15 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
+    [SerializeField] private int levelNumber;
+    [SerializeField] private List<GameLevel> gameLevels;
+
     private int score = 0;
-    public float time;
+    private float time;
     private bool isPlaying = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -26,6 +30,8 @@ public class GameManager : MonoBehaviour
         Lander.Instance.OnCoinPickup += Lander_OnCoinPickup;
         Lander.Instance.OnLanded += Lander_OnLanded;
         Lander.Instance.OnPlayingActive += Lander_OnPlayingActive;
+    
+        LoadGameLevel();
     }
 
     private void Lander_OnPlayingActive(object sender, Lander.OnPlayingActiveEventArgs e)
@@ -44,6 +50,18 @@ public class GameManager : MonoBehaviour
     private void Lander_OnCoinPickup(object sender, System.EventArgs e)
     {
         AddScore(500);
+    }
+
+    private void LoadGameLevel()
+    {
+        foreach(GameLevel gameLevel in gameLevels)
+        {
+            if (gameLevel.GetLevelNumber() == levelNumber)
+            {
+                GameLevel spawnGameLevel = Instantiate(gameLevel, Vector3.zero, Quaternion.identity);
+                Lander.Instance.transform.position = spawnGameLevel.GetLanderStartPosition();
+            }
+        }
     }
 
     public void AddScore(int addScoreAmount)
