@@ -44,7 +44,7 @@ public class GameManager : MonoBehaviour
         {
             isPlaying = true;
             cineMachineCamera.Target.TrackingTarget = Lander.Instance.transform;
-            cineMachineCameraZoom.Instance.SetNormalZoom();
+            CineMachineCameraZoom.Instance.SetNormalZoom();
         }
     }
 
@@ -67,7 +67,7 @@ public class GameManager : MonoBehaviour
                 GameLevel spawnGameLevel = Instantiate(gameLevel, Vector3.zero, Quaternion.identity);
                 Lander.Instance.transform.position = spawnGameLevel.GetLanderStartPosition();
                 cineMachineCamera.Target.TrackingTarget = spawnGameLevel.GetCameraStartPosition();
-                cineMachineCameraZoom.Instance.SetOthigraphicSize(spawnGameLevel.GetStartingZoom());
+                CineMachineCameraZoom.Instance.SetOthigraphicSize(spawnGameLevel.GetStartingZoom());
             }
         }
     }

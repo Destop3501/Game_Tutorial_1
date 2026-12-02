@@ -10,6 +10,7 @@ public class CineMachineCameraZoom : MonoBehaviour
     [SerializeField] private CinemachineCamera cineMachineCamera;
 
     private float playingZoom = 10f;
+    private float zoomSpeed = 2f;
 
     private void Awake()
     {
@@ -18,7 +19,7 @@ public class CineMachineCameraZoom : MonoBehaviour
 
     private void Update()
     {
-        cineMachineCamera.Lens.OrthographicSize = playingZoom;
+        cineMachineCamera.Lens.OrthographicSize = Mathf.Lerp(cineMachineCamera.Lens.OrthographicSize, playingZoom, zoomSpeed * Time.deltaTime);
     }
 
     public void SetOthigraphicSize(float zoom)
