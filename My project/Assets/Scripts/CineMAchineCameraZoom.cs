@@ -1,4 +1,4 @@
-using unity.Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class CineMachineCameraZoom : MonoBehaviour
@@ -21,12 +21,12 @@ public class CineMachineCameraZoom : MonoBehaviour
         cineMachineCamera.Lens.OrthographicSize = playingZoom;
     }
 
-    public float SetOthigraphicSize(float zoom)
+    public void SetOthigraphicSize(float zoom)
     {
         this.playingZoom = zoom;
     }
 
-    public float SetNomalZoom()
+    public void SetNormalZoom()
     {
         this.playingZoom = NOMAL_ZOOM;
     }
