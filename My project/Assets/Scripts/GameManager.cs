@@ -1,12 +1,16 @@
 using System.Collections.Generic;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
+
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
 
-    [SerializeField] private int levelNumber;
+    private static int levelNumber = 1;
     [SerializeField] private List<GameLevel> gameLevels;
+    [SerializeField] private CinemachineCamera cineMachineCamera;
 
     private int score = 0;
     private float time;
@@ -39,6 +43,8 @@ public class GameManager : MonoBehaviour
         if (e.state == Lander.State.Playing)
         {
             isPlaying = true;
+            cineMachineCamera.Target.TrackingTarget = Lander.Instance.transform;
+            cineMachineCameraZoom.Instance.SetNormalZoom();
         }
     }
 
@@ -60,6 +66,8 @@ public class GameManager : MonoBehaviour
             {
                 GameLevel spawnGameLevel = Instantiate(gameLevel, Vector3.zero, Quaternion.identity);
                 Lander.Instance.transform.position = spawnGameLevel.GetLanderStartPosition();
+                cineMachineCamera.Target.TrackingTarget = spawnGameLevel.GetCameraStartPosition();
+                cineMachineCameraZoom.Instance.SetOthigraphicSize(spawnGameLevel.GetStartingZoom());
             }
         }
     }
@@ -78,5 +86,21 @@ public class GameManager : MonoBehaviour
     public float GetTime()
     {
         return time;
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(0);
+    }
+
+    public void NextLevelPlay()
+    {
+        levelNumber++;
+        SceneManager.LoadScene(0);
+    }
+
+    public int GetLevelNumber()
+    {
+        return levelNumber;
     }
 }
