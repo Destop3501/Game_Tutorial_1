@@ -2,11 +2,15 @@ using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System;
 
 
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
+
+    public event EventHandler OnGamePaused;
+    public event EventHandler OnGameResumed;
 
     private static int levelNumber = 1;
     [SerializeField] private List<GameLevel> gameLevels;
@@ -34,8 +38,15 @@ public class GameManager : MonoBehaviour
         Lander.Instance.OnCoinPickup += Lander_OnCoinPickup;
         Lander.Instance.OnLanded += Lander_OnLanded;
         Lander.Instance.OnPlayingActive += Lander_OnPlayingActive;
-    
+
+        GameInput.Instance.OnPauseAction += GameInput_OnPauseAction;
+
         LoadGameLevel();
+    }
+
+    private void GameInput_OnPauseAction(object sender, System.EventArgs e)
+    {
+        PauseResumeGame();
     }
 
     private void Lander_OnPlayingActive(object sender, Lander.OnPlayingActiveEventArgs e)
@@ -90,17 +101,41 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        SceneManager.LoadScene(0);
+        SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
     }
 
     public void NextLevelPlay()
     {
         levelNumber++;
-        SceneManager.LoadScene(0);
+        SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
     }
 
     public int GetLevelNumber()
     {
         return levelNumber;
+    }
+
+    public void PauseResumeGame()
+    {
+        if (Time.timeScale == 0f)
+        {
+            ResumeGame();
+        }
+        else
+        {
+            PauseGame();
+        }
+    }
+
+    public void PauseGame()
+    {
+        Time.timeScale = 0f;
+        OnGamePaused?.Invoke(this, EventArgs.Empty);
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1f;
+        OnGameResumed?.Invoke(this, EventArgs.Empty);
     }
 }

@@ -1,0 +1,43 @@
+using UnityEngine;
+using UnityEngine.UI;
+
+public class PauseUI : MonoBehaviour
+{
+    [SerializeField] private Button resumeButton;
+
+    private void Awake()
+    {
+        resumeButton.onClick.AddListener(() =>
+        {
+            GameManager.Instance.ResumeGame();
+        });
+    }
+
+    private void Start()
+    {
+        GameManager.Instance.OnGamePaused += GameManager_OnGamePaused;
+        GameManager.Instance.OnGameResumed += GameManager_OnGameResumed;
+
+        Hide();
+    }
+
+    public void GameManager_OnGamePaused(object sender, System.EventArgs e)
+    {
+        Show();
+    }
+
+    public void GameManager_OnGameResumed(object sender, System.EventArgs e)
+    {
+        Hide();
+    }
+
+    public void Show()
+    {
+        gameObject.SetActive(true);
+    }
+
+    public void Hide()
+    {
+        gameObject.SetActive(false);
+    }
+}

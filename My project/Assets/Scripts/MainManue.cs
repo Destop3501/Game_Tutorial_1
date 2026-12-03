@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MainManue : MonoBehaviour
 {
@@ -9,7 +10,7 @@ public class MainManue : MonoBehaviour
     {
         playButton.onClick.AddListener(() =>
         {
-            Loader.Load(Loader.Scene.GameScene);
+            SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
         });
         quitButton.onClick.AddListener(() =>
         {
