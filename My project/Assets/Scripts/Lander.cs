@@ -56,6 +56,8 @@ public class Lander : MonoBehaviour
 
     private float fuelConsumtionRate = 1f;
     private float fuelTankVolume = 10f;
+
+    private float movementThreshold = 0.2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
@@ -78,7 +80,8 @@ public class Lander : MonoBehaviour
             case State.WaitingToStart:
                 if (GameInput.Instance.IsLanderUpPressed() ||
                     GameInput.Instance.IsLanderLeftPressed() ||
-                    GameInput.Instance.IsLanderRightPressed())
+                    GameInput.Instance.IsLanderRightPressed() ||
+                    GameInput.Instance.GetMovementInputVector2() != Vector2.zero)
                 {
                     ConsumtionFuel(fuelConsumtionRate);
                     landerRigidbody2D.gravityScale = GRAVITY_NORMAL;
@@ -94,22 +97,23 @@ public class Lander : MonoBehaviour
 
                 if (GameInput.Instance.IsLanderUpPressed() ||
                     GameInput.Instance.IsLanderLeftPressed() ||
-                    GameInput.Instance.IsLanderRightPressed())
+                    GameInput.Instance.IsLanderRightPressed() ||
+                    GameInput.Instance.GetMovementInputVector2() != Vector2.zero)
                 {
                     ConsumtionFuel(fuelConsumtionRate);
                 }
 
-                    if (GameInput.Instance.IsLanderUpPressed())
+                if (GameInput.Instance.IsLanderUpPressed() || GameInput.Instance.GetMovementInputVector2().y > movementThreshold)
                 {
                     landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
                     OnUpForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (GameInput.Instance.IsLanderLeftPressed())
+                if (GameInput.Instance.IsLanderLeftPressed() || GameInput.Instance.GetMovementInputVector2().x < -movementThreshold)
                 {
                     landerRigidbody2D.AddTorque(+rotation * Time.deltaTime);
                     OnLeftForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (GameInput.Instance.IsLanderRightPressed())
+                if (GameInput.Instance.IsLanderRightPressed() || GameInput.Instance.GetMovementInputVector2().x > movementThreshold)
                 {
                     landerRigidbody2D.AddTorque(-rotation * Time.deltaTime);
                     OnRightForce?.Invoke(this, EventArgs.Empty);
