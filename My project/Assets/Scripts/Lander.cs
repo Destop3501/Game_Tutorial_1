@@ -76,12 +76,9 @@ public class Lander : MonoBehaviour
         switch(state)
         {
             case State.WaitingToStart:
-                if (Keyboard.current.upArrowKey.isPressed ||
-                    Keyboard.current.wKey.isPressed ||
-                    Keyboard.current.leftArrowKey.isPressed ||
-                    Keyboard.current.aKey.isPressed ||
-                    Keyboard.current.rightArrowKey.isPressed ||
-                    Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsLanderUpPressed() ||
+                    GameInput.Instance.IsLanderLeftPressed() ||
+                    GameInput.Instance.IsLanderRightPressed())
                 {
                     ConsumtionFuel(fuelConsumtionRate);
                     landerRigidbody2D.gravityScale = GRAVITY_NORMAL;
@@ -95,34 +92,27 @@ public class Lander : MonoBehaviour
                     return;
                 }
 
-                if (Keyboard.current.upArrowKey.isPressed ||
-                    Keyboard.current.wKey.isPressed ||
-                    Keyboard.current.leftArrowKey.isPressed ||
-                    Keyboard.current.aKey.isPressed ||
-                    Keyboard.current.rightArrowKey.isPressed ||
-                    Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsLanderUpPressed() ||
+                    GameInput.Instance.IsLanderLeftPressed() ||
+                    GameInput.Instance.IsLanderRightPressed())
                 {
                     ConsumtionFuel(fuelConsumtionRate);
                 }
 
-                    if (Keyboard.current.upArrowKey.isPressed || Keyboard.current.wKey.isPressed)
+                    if (GameInput.Instance.IsLanderUpPressed())
                 {
                     landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
                     OnUpForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (Keyboard.current.leftArrowKey.isPressed || Keyboard.current.aKey.isPressed)
+                if (GameInput.Instance.IsLanderLeftPressed())
                 {
                     landerRigidbody2D.AddTorque(+rotation * Time.deltaTime);
                     OnLeftForce?.Invoke(this, EventArgs.Empty);
                 }
-                if (Keyboard.current.rightArrowKey.isPressed || Keyboard.current.dKey.isPressed)
+                if (GameInput.Instance.IsLanderRightPressed())
                 {
                     landerRigidbody2D.AddTorque(-rotation * Time.deltaTime);
                     OnRightForce?.Invoke(this, EventArgs.Empty);
-                }
-                if (Keyboard.current.downArrowKey.isPressed || Keyboard.current.sKey.isPressed)
-                {
-                    Debug.Log("down");
                 }
                 break;
             case State.GameOver:
