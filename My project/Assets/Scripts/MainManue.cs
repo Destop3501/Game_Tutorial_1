@@ -18,4 +18,9 @@ public class MainManue : MonoBehaviour
             Application.Quit();
         });
     }
+
+    private void Start()
+    {
+        playButton.Select();
+    }
 }

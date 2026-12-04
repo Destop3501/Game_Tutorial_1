@@ -21,5 +21,6 @@ public class GameOverUI : MonoBehaviour
     private void Start()
     {
         GameOverScore.text = "Final Score: " + GameManager.Instance.GetTotalScore().ToString();
+        mainMenuButton.Select();
     }
 }

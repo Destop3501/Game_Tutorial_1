@@ -41,6 +41,7 @@ public class PauseUI : MonoBehaviour
     public void Show()
     {
         gameObject.SetActive(true);
+        resumeButton.Select();
     }
 
     public void Hide()

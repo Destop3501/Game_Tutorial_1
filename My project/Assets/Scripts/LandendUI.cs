@@ -25,6 +25,7 @@ public class LandendUI : MonoBehaviour
     {
         Lander.Instance.OnLanded += HandleOnLanded;
         Hide();
+
     }
     private void HandleOnLanded(object sender, Lander.OnLandedEventArgs e)
     {
@@ -52,6 +53,7 @@ public class LandendUI : MonoBehaviour
     private void Show()
     {
         gameObject.SetActive(true);
+        buttonRestart.Select();
     }
     private void Hide()
     {
