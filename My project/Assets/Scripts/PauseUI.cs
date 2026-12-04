@@ -4,12 +4,19 @@ using UnityEngine.UI;
 public class PauseUI : MonoBehaviour
 {
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button mainMenuButton;
 
     private void Awake()
     {
         resumeButton.onClick.AddListener(() =>
         {
             GameManager.Instance.ResumeGame();
+        });
+
+        mainMenuButton.onClick.AddListener(() =>
+        {
+            GameManager.ResetGame();
+            SceneLoder.LoadScene(SceneLoder.Scene.GameMenueScene);
         });
     }
 

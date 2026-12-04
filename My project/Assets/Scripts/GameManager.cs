@@ -13,8 +13,17 @@ public class GameManager : MonoBehaviour
     public event EventHandler OnGameResumed;
 
     private static int levelNumber = 1;
+    private static int totalScore = 0;
+
+    public static void ResetGame()
+    {
+        levelNumber = 1;
+        totalScore = 0;
+    }
+
     [SerializeField] private List<GameLevel> gameLevels;
     [SerializeField] private CinemachineCamera cineMachineCamera;
+
 
     private int score = 0;
     private float time;
@@ -71,16 +80,23 @@ public class GameManager : MonoBehaviour
 
     private void LoadGameLevel()
     {
-        foreach(GameLevel gameLevel in gameLevels)
+        GameLevel gameLevel = GetGameLevel();
+        GameLevel spawnGameLevel = Instantiate(gameLevel, Vector3.zero, Quaternion.identity);
+        Lander.Instance.transform.position = spawnGameLevel.GetLanderStartPosition();
+        cineMachineCamera.Target.TrackingTarget = spawnGameLevel.GetCameraStartPosition();
+        CineMachineCameraZoom.Instance.SetOthigraphicSize(spawnGameLevel.GetStartingZoom());
+    }
+
+    private GameLevel GetGameLevel()
+    {
+        foreach (GameLevel gameLevel in gameLevels)
         {
             if (gameLevel.GetLevelNumber() == levelNumber)
             {
-                GameLevel spawnGameLevel = Instantiate(gameLevel, Vector3.zero, Quaternion.identity);
-                Lander.Instance.transform.position = spawnGameLevel.GetLanderStartPosition();
-                cineMachineCamera.Target.TrackingTarget = spawnGameLevel.GetCameraStartPosition();
-                CineMachineCameraZoom.Instance.SetOthigraphicSize(spawnGameLevel.GetStartingZoom());
+                return gameLevel;
             }
         }
+        return null;
     }
 
     public void AddScore(int addScoreAmount)
@@ -99,6 +115,11 @@ public class GameManager : MonoBehaviour
         return time;
     }
 
+    public int GetTotalScore()
+    {
+        return totalScore;
+    }
+
     public void RestartGame()
     {
         SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
@@ -107,7 +128,17 @@ public class GameManager : MonoBehaviour
     public void NextLevelPlay()
     {
         levelNumber++;
-        SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
+        totalScore += score;
+
+        if (GetGameLevel() == null)
+        {
+            SceneLoder.LoadScene(SceneLoder.Scene.GameOverScene);
+            return;
+        }
+        else
+        {
+            SceneLoder.LoadScene(SceneLoder.Scene.GameScene);
+        }
     }
 
     public int GetLevelNumber()

@@ -8,6 +8,7 @@ public class MainManue : MonoBehaviour
 
     private void Awake()
     {
+        Time.timeScale = 1f;
         playButton.onClick.AddListener(() =>
         {
             SceneLoder.LoadScene(SceneLoder.Scene.GameScene);

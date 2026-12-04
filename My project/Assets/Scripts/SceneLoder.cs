@@ -6,7 +6,8 @@ public static class SceneLoder
     public enum Scene
     {
         GameScene,
-        MainMenueScene
+        GameMenueScene,
+        GameOverScene
     }
 
     public static void LoadScene(Scene scene)
