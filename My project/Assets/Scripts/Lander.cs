@@ -13,6 +13,8 @@ public class Lander : MonoBehaviour
     public event EventHandler OnRightForce;
     public event EventHandler OnBeforeForce;
     public event EventHandler OnCoinPickup;
+    public event EventHandler OnFuelPickup;
+    public event EventHandler OnPlayingTrust;
     public event EventHandler<OnPlayingActiveEventArgs> OnPlayingActive;
     public event EventHandler<OnLandedEventArgs> OnLanded;
 
@@ -107,14 +109,17 @@ public class Lander : MonoBehaviour
                 {
                     landerRigidbody2D.AddForce(upwordforce * transform.up * Time.deltaTime);
                     OnUpForce?.Invoke(this, EventArgs.Empty);
+                    OnPlayingTrust?.Invoke(this, EventArgs.Empty);
                 }
                 if (GameInput.Instance.IsLanderLeftPressed() || GameInput.Instance.GetMovementInputVector2().x < -movementThreshold)
                 {
                     landerRigidbody2D.AddTorque(+rotation * Time.deltaTime);
+                    OnPlayingTrust?.Invoke(this, EventArgs.Empty);
                     OnLeftForce?.Invoke(this, EventArgs.Empty);
                 }
                 if (GameInput.Instance.IsLanderRightPressed() || GameInput.Instance.GetMovementInputVector2().x > movementThreshold)
                 {
+                    OnPlayingTrust?.Invoke(this, EventArgs.Empty);
                     landerRigidbody2D.AddTorque(-rotation * Time.deltaTime);
                     OnRightForce?.Invoke(this, EventArgs.Empty);
                 }
@@ -207,6 +212,7 @@ public class Lander : MonoBehaviour
                 fuelAmount = fuelAmountMax;
             }
             fuelPicker.DestroySelf();
+            OnFuelPickup?.Invoke(this, EventArgs.Empty);
         }
         if(collision2D.gameObject.TryGetComponent(out CoinPicker coinPicker))
         {
