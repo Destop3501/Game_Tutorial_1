@@ -13,6 +13,9 @@ public class LanderAudio : MonoBehaviour
 
     private void Lander_OnPlayingTrust(object sender, System.EventArgs e)
     {
-        thrustSound.Play();
+        if(!thrustSound.isPlaying)
+        {
+            thrustSound.Play();
+        }
     }
 }
