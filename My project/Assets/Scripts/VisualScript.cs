@@ -12,16 +12,18 @@ public class VisualScript : MonoBehaviour
     private void Awake()
     {
         lander = GetComponent<Lander>();
-
-        lander.OnUpForce += Lander_OnUpForce;
-        lander.OnLeftForce += Lander_OnLeftForce;
-        lander.OnRightForce += Lander_OnRightForce;
-        lander.OnBeforeForce += Lander_OnBeforeForce;
     }
 
     private void Start()
     {
         lander.OnLanded += Lander_OnLanded;
+
+
+        lander.OnUpForce += Lander_OnUpForce;
+        lander.OnLeftForce += Lander_OnLeftForce;
+        lander.OnRightForce += Lander_OnRightForce;
+        lander.OnBeforeForce += Lander_OnBeforeForce;
+
         ThrustParticleControl();
     }
 
